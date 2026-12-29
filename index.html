@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Заметки</title>
 
-  <!-- iOS 11+ Safari PWA Meta Tags -->
+  <!-- PWA & Theme Meta Tags (Android + iOS) -->
+  <meta name="color-scheme" content="dark light" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Помощник" />
-  <meta id="metaThemeColor" name="theme-color" content="#131418" />
+  <meta id="metaThemeColor" name="theme-color" content="#0A0912" />
 
-  <!-- Neutral Dark-Grey Notepad Favicon (Stealth Default) -->
-  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2327272a'/%3E%3Crect x='16' y='14' width='32' height='36' rx='4' fill='none' stroke='%23a1a1aa' stroke-width='3.5'/%3E%3Cpath d='M23 24h18M23 32h18M23 40h12' stroke='%23a1a1aa' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link id="appFavicon" rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,20 +43,20 @@
       --purple-border: rgba(147, 51, 234, 0.30);
       --purple-grad: linear-gradient(135deg, #9333EA 0%, #7C3AED 55%, #5B21B6 100%);
 
-      /* Default Accent: Rose Pink (replaces harsh yellow gold cleanly) */
+      /* Default Accent: Pure Soft Rose Pink -> Orchid Lavender (zero red shift) */
       --accent: #F472B6;
-      --accent-solid: #DB2777;
-      --accent-text: #F9A8D4;
+      --accent-solid: #EC4899;
+      --accent-text: #FBCFE8;
       --accent-soft: rgba(244, 114, 182, 0.16);
-      --accent-border: rgba(244, 114, 182, 0.40);
-      --accent-glow: rgba(236, 72, 153, 0.28);
-      --accent-grad: linear-gradient(135deg, #F472B6 0%, #DB2777 58%, #A21CAF 100%);
-      --bar-grad: linear-gradient(90deg, #5B21B6 0%, #9333EA 46%, #EC4899 82%, #F9A8D4 100%);
-      --brand-grad: linear-gradient(135deg, #FFFFFF 0%, #F9A8D4 58%, #F472B6 100%);
-      --bg-glow-1: rgba(124, 58, 237, 0.24);
-      --bg-glow-2: rgba(236, 72, 153, 0.15);
-      --bg-glow-3: rgba(91, 33, 182, 0.20);
-      --card-accent-bg: linear-gradient(165deg, rgba(236, 72, 153, 0.14) 0%, rgba(20, 18, 34, 0.96) 56%);
+      --accent-border: rgba(244, 114, 182, 0.38);
+      --accent-glow: rgba(232, 121, 249, 0.24);
+      --accent-grad: linear-gradient(135deg, #F472B6 0%, #D946EF 56%, #9333EA 100%);
+      --bar-grad: linear-gradient(90deg, #7C3AED 0%, #C084FC 46%, #F472B6 82%, #FBCFE8 100%);
+      --brand-grad: linear-gradient(135deg, #FFFFFF 0%, #FBCFE8 54%, #F472B6 100%);
+      --bg-glow-1: rgba(124, 58, 237, 0.22);
+      --bg-glow-2: rgba(217, 70, 239, 0.14);
+      --bg-glow-3: rgba(91, 33, 182, 0.18);
+      --card-accent-bg: linear-gradient(165deg, #271936 0%, #141222 58%);
 
       /* Legacy token aliases */
       --gold: var(--accent-solid);
@@ -77,12 +80,12 @@
       --success-border: rgba(16, 185, 129, 0.38);
       --success-text: #6EE7B7;
 
-      --card-bg: linear-gradient(165deg, rgba(28, 24, 46, 0.90) 0%, rgba(16, 15, 27, 0.96) 100%);
-      --shift-bg: linear-gradient(145deg, rgba(124, 58, 237, 0.24) 0%, rgba(18, 17, 30, 0.95) 56%, var(--accent-soft) 100%);
-      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --shadow-frame: 0 36px 96px rgba(0, 0, 0, 0.90), 0 0 64px var(--bg-glow-1), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      --dock-bg: rgba(18, 16, 30, 0.88);
-      --modal-backdrop: rgba(5, 4, 10, 0.82);
+      --card-bg: linear-gradient(165deg, #1D1930 0%, #131220 100%);
+      --shift-bg: linear-gradient(145deg, #23193E 0%, #151424 58%, #22162E 100%);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-frame: 0 28px 80px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --dock-bg: rgba(18, 16, 30, 0.97);
+      --modal-backdrop: rgba(5, 4, 10, 0.86);
       --sheet-bg: linear-gradient(180deg, #1C192E 0%, #0F0D1A 100%);
       --toast-bg: rgba(22, 19, 38, 0.97);
       --progress-track: rgba(255, 255, 255, 0.09);
@@ -129,19 +132,19 @@
       --card-accent-bg: linear-gradient(165deg, rgba(20, 184, 166, 0.15) 0%, rgba(20, 18, 34, 0.96) 56%);
     }
 
-    /* Accent 4: Sunset Coral / Warm Peach */
+    /* Accent 4: Warm Soft Peach (zero red shift) */
     [data-accent="peach"] {
-      --accent: #FB7185;
-      --accent-solid: #EA580C;
-      --accent-text: #FDBA74;
-      --accent-soft: rgba(251, 146, 60, 0.16);
-      --accent-border: rgba(251, 146, 60, 0.40);
-      --accent-glow: rgba(244, 63, 94, 0.26);
-      --accent-grad: linear-gradient(135deg, #FB7185 0%, #F97316 58%, #EA580C 100%);
-      --bar-grad: linear-gradient(90deg, #6D28D9 0%, #EC4899 52%, #FB923C 84%, #FED7AA 100%);
-      --brand-grad: linear-gradient(135deg, #FFFFFF 0%, #FED7AA 55%, #FB923C 100%);
-      --bg-glow-2: rgba(251, 113, 133, 0.14);
-      --card-accent-bg: linear-gradient(165deg, rgba(249, 115, 22, 0.14) 0%, rgba(20, 18, 34, 0.96) 56%);
+      --accent: #FDBA74;
+      --accent-solid: #F59E0B;
+      --accent-text: #FDE68A;
+      --accent-soft: rgba(253, 186, 116, 0.15);
+      --accent-border: rgba(253, 186, 116, 0.38);
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --accent-grad: linear-gradient(135deg, #FDBA74 0%, #F59E0B 58%, #D97706 100%);
+      --bar-grad: linear-gradient(90deg, #7C3AED 0%, #C084FC 46%, #FDBA74 82%, #FEF3C7 100%);
+      --brand-grad: linear-gradient(135deg, #FFFFFF 0%, #FEF3C7 55%, #FDBA74 100%);
+      --bg-glow-2: rgba(253, 186, 116, 0.12);
+      --card-accent-bg: linear-gradient(165deg, #2A201E 0%, #141222 58%);
     }
 
     /* Light Theme (works cleanly with all 4 accents) */
@@ -173,8 +176,8 @@
       --card-accent-bg: linear-gradient(165deg, var(--accent-soft) 0%, #FFFFFF 60%);
       --shadow-card: 0 4px 16px rgba(30, 20, 60, 0.06);
       --shadow-frame: 0 28px 76px rgba(30, 20, 60, 0.16);
-      --dock-bg: rgba(255, 255, 255, 0.90);
-      --modal-backdrop: rgba(17, 15, 28, 0.44);
+      --dock-bg: rgba(255, 255, 255, 0.97);
+      --modal-backdrop: rgba(17, 15, 28, 0.54);
       --sheet-bg: #FFFFFF;
       --toast-bg: #1B182C;
       --progress-track: rgba(124, 58, 237, 0.10);
@@ -202,7 +205,6 @@
       font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
-      transition: background 0.22s ease, color 0.22s ease;
     }
 
     @media (min-width: 501px) {
@@ -230,7 +232,6 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: background 0.22s ease;
     }
 
     @media (min-width: 501px) {
@@ -259,6 +260,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       padding: calc(var(--safe-top) + 14px) 15px calc(var(--safe-bottom) + 98px);
       scrollbar-width: none;
     }
@@ -288,8 +290,6 @@
     .card {
       position: relative;
       background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 14px;
@@ -297,6 +297,7 @@
       flex-direction: column;
       gap: 10px;
       box-shadow: var(--shadow-card);
+      contain: layout style;
     }
 
     .card-gold {
@@ -1103,15 +1104,13 @@
     .dock {
       pointer-events: auto;
       background: var(--dock-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 6px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .nav-btn {
@@ -1179,8 +1178,6 @@
       position: absolute;
       inset: 0;
       background: var(--modal-backdrop);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       z-index: 200;
       display: none;
       align-items: flex-end;
@@ -2346,7 +2343,7 @@
 
             <div class="accent-picker" id="accentPicker">
               <button type="button" class="accent-opt" data-accent-pick="pink">
-                <span class="accent-swatch" style="background:linear-gradient(135deg,#F472B6,#DB2777);"></span>
+                <span class="accent-swatch" style="background:linear-gradient(135deg,#F472B6,#D946EF);"></span>
                 <span>Розовый</span>
               </button>
               <button type="button" class="accent-opt" data-accent-pick="violet">
@@ -2358,7 +2355,7 @@
                 <span>Бирюза</span>
               </button>
               <button type="button" class="accent-opt" data-accent-pick="peach">
-                <span class="accent-swatch" style="background:linear-gradient(135deg,#FB7185,#F97316);"></span>
+                <span class="accent-swatch" style="background:linear-gradient(135deg,#FDBA74,#F59E0B);"></span>
                 <span>Персик</span>
               </button>
             </div>
@@ -3037,12 +3034,13 @@
 
     function applyStealthTitle() {
       const fav = document.getElementById('appFavicon');
+      const isDesktop = window.innerWidth >= 501;
       if (state.stealthTitle || isLocked) {
         document.title = 'Заметки';
-        if (fav) fav.href = STEALTH_FAVICON;
+        if (fav && isDesktop) fav.href = STEALTH_FAVICON;
       } else {
         document.title = 'Помощник — Юлён';
-        if (fav) fav.href = BRAND_FAVICON;
+        if (fav) fav.href = isDesktop ? BRAND_FAVICON : 'icon-192.png';
       }
     }
 
@@ -5185,7 +5183,7 @@
         include1cDate: state.include1cDate,
         apiModel: state.apiModel
       };
-      if (state.cloudSyncKey) {
+      if (state.cloudSyncKey && state.apiKey) {
         data.apiKey = state.apiKey;
       }
       return data;
@@ -5250,8 +5248,8 @@
         if (Array.isArray(data.objections)) state.objections = data.objections;
         if (typeof data.include1cDate === 'boolean') state.include1cDate = data.include1cDate;
         if (typeof data.apiModel === 'string' && data.apiModel) state.apiModel = data.apiModel;
-        if (state.cloudSyncKey && typeof data.apiKey === 'string') {
-          state.apiKey = data.apiKey;
+        if (state.cloudSyncKey && typeof data.apiKey === 'string' && data.apiKey.trim()) {
+          state.apiKey = data.apiKey.trim();
         }
         state.cloudUpdatedAt = remoteTs;
         lastAppliedCloudTs = remoteTs;
